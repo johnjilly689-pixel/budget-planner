@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Expenditure Travel Planner</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: var(--card);
+      max-width: 560px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    p.subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 22px;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    button {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .success-icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+    }
+
+    .success-box h2 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Form Section -->
+    <div id="form-section">
+      <span class="badge">Early Access</span>
+      <h1>Get a Custom Northeast India - Expenditure Travel Planner</h1>
+      <p class="subtitle">Tell us your route and dates. We’ll calculate a realistic solo or group trip budget—transport, stays, permits, and daily costs.</p>
+
+      <form id="planner-form">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="Name" placeholder="e.g. Rohan Sharma" required />
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp No. *</label>
+            <input type="tel" id="phone" name="Phone_Number" placeholder="+91 98765 43210" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="current_location">Current Location *</label>
+            <input type="text" id="current_location" name="Current_Location" placeholder="e.g. Guwahati, Delhi" required />
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Destination to Go *</label>
+            <input type="text" id="destination" name="Destination" placeholder="e.g. Tawang, Ziro Valley" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="going_date">Going Date *</label>
+            <input type="date" id="going_date" name="Going_Date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reach_date">Date Want to Reach At *</label>
+            <input type="date" id="reach_date" name="Date_Want_To_Reach" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="feedback">Feedback: What should we add more?</label>
+          <textarea id="feedback" name="Feedback" placeholder="e.g. Shared Sumo timings, ILP permit steps, homestay contacts, bike rental rates..."></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn">Get My Custom Travel Budget</button>
+        <p class="error-msg" id="error-msg">Something went wrong. Please check your internet connection and try again.</p>
+      </form>
+    </div>
+
+    <!-- Confirmation Section -->
+    <div class="success-box" id="success-section">
+      <div class="success-icon">🎉</div>
+      <h2>You're on the early access list!</h2>
+      <p>Thank you for sharing your trip details and feedback. We've received your request and will reach out soon with your custom expenditure planner.</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("planner-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const formSection = document.getElementById("form-section");
+    const successSection = document.getElementById("success-section");
+    const errorMsg = document.getElementById("error-msg");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      errorMsg.style.display = "none";
+
+      const formData = new FormData(form);
+      // Optional FormSubmit settings
+      formData.append("_subject", "New Custom Expenditure Travel Planner Lead!");
+      formData.append("_captcha", "false");
+
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/arunachaltourguide@gmail.com", {
+          method: "POST",
+          headers: {
+            "Accept": "application/json"
+          },
+          body: formData
+        });
+
+        if (response.ok) {
+          formSection.style.display = "none";
+          successSection.style.display = "block";
+        } else {
+          throw new Error("Submission failed");
+        }
+      } catch (err) {
+        errorMsg.style.display = "block";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Get My Custom Travel Budget";
+      }
+    });
+  </script>
+
+</body>
+</html>
